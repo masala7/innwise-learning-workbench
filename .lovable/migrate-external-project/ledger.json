@@ -1,0 +1,40 @@
+{
+  "source": "code-archive",
+  "archive": "AvantStay-Demo-main.zip",
+  "capabilities": [
+    {
+      "capability": "application code and routes",
+      "source": "page descriptions and screenshots only; no package.json or runnable application source was supplied",
+      "outcome": "all eight documented sections recreated as a frontend-only prototype with locally interactive sample flows",
+      "status": "verified",
+      "next_action": "no remaining frontend action"
+    },
+    {
+      "capability": "schema and stored records",
+      "source": "documentation describes a proposed Supabase schema but includes no migrations or record export",
+      "outcome": "not connected or imported, as requested",
+      "status": "accepted-excluded",
+      "next_action": "owner will implement cloud data and persistence"
+    },
+    {
+      "capability": "authentication and user identities",
+      "source": "documentation describes Supabase Auth but includes no user export",
+      "outcome": "not implemented, as requested",
+      "status": "accepted-excluded",
+      "next_action": "owner will implement sign-in and account management"
+    },
+    {
+      "capability": "external providers, storage, endpoints, callbacks, webhooks, schedules, and secrets",
+      "source": "only proposed integrations are documented; no live configuration or credentials were supplied",
+      "outcome": "no integrations wired in the frontend prototype",
+      "status": "not-detected"
+    },
+    {
+      "capability": "verification",
+      "source": "frontend prototype",
+      "outcome": "all eight routes and core local interactions verified in the browser; unit tests passed",
+      "status": "verified",
+      "next_action": "none"
+    }
+  ]
+}
