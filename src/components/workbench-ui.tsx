@@ -15,7 +15,10 @@ export function PageHeading({
   return (
     <div className="page-heading">
       <div className="heading-copy">
-        <div className="eyebrow"><span className="eyebrow-dot" />{eyebrow}</div>
+        <div className="eyebrow">
+          <span className="eyebrow-dot" />
+          {eyebrow}
+        </div>
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
@@ -103,7 +106,9 @@ export function SelectField({
       <span>{label}</span>
       <span className="select-wrap">
         <select value={value} onChange={(event) => onChange?.(event.target.value)}>
-          {options.map((option) => <option key={option}>{option}</option>)}
+          {options.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
         </select>
         <ChevronDown size={14} aria-hidden="true" />
       </span>
@@ -112,13 +117,20 @@ export function SelectField({
 }
 
 export function StatusLine({ children, tone = "green" }: { children: ReactNode; tone?: string }) {
-  return <span className={`status-line status-${tone}`}><span className="status-dot" />{children}</span>;
+  return (
+    <span className={`status-line status-${tone}`}>
+      <span className="status-dot" />
+      {children}
+    </span>
+  );
 }
 
 export function ProgressBar({ value, label }: { value: number; label?: string }) {
   return (
     <div className="progress-wrap" aria-label={label ?? `${value}% complete`}>
-      <div className="progress-track"><span style={{ width: `${Math.min(100, Math.max(0, value))}%` }} /></div>
+      <div className="progress-track">
+        <span style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
+      </div>
       {label ? <span className="progress-label">{label}</span> : null}
     </div>
   );
@@ -141,9 +153,16 @@ export function MetricCard({
 }) {
   return (
     <article className="metric-card">
-      <div className="metric-top"><span className={`metric-icon metric-icon-${tone}`}>{icon}</span><span className="metric-label">{label}</span><ArrowUpRight size={14} className="metric-arrow" /></div>
+      <div className="metric-top">
+        <span className={`metric-icon metric-icon-${tone}`}>{icon}</span>
+        <span className="metric-label">{label}</span>
+        <ArrowUpRight size={14} className="metric-arrow" />
+      </div>
       <div className="metric-value">{value}</div>
-      <div className="metric-bottom"><span className="metric-change">{change}</span><span>{note}</span></div>
+      <div className="metric-bottom">
+        <span className="metric-change">{change}</span>
+        <span>{note}</span>
+      </div>
     </article>
   );
 }
@@ -161,10 +180,21 @@ export function Modal({
 }) {
   return (
     <div className="modal-backdrop" role="presentation" onClick={onClose}>
-      <section className="modal-card" role="dialog" aria-modal="true" aria-label={title} onClick={(event) => event.stopPropagation()}>
+      <section
+        className="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className="modal-heading">
-          <div><h2>{title}</h2>{description ? <p>{description}</p> : null}</div>
-          <Button variant="quiet" size="small" onClick={onClose} ariaLabel="Close dialog">×</Button>
+          <div>
+            <h2>{title}</h2>
+            {description ? <p>{description}</p> : null}
+          </div>
+          <Button variant="quiet" size="small" onClick={onClose} ariaLabel="Close dialog">
+            ×
+          </Button>
         </div>
         {children}
       </section>
@@ -173,9 +203,19 @@ export function Modal({
 }
 
 export function InlineNotice({ children }: { children: ReactNode }) {
-  return <div className="inline-notice"><CircleHelp size={15} />{children}</div>;
+  return (
+    <div className="inline-notice">
+      <CircleHelp size={15} />
+      {children}
+    </div>
+  );
 }
 
 export function SavedNotice({ message }: { message: string }) {
-  return <div className="saved-notice"><Check size={14} />{message}</div>;
+  return (
+    <div className="saved-notice">
+      <Check size={14} />
+      {message}
+    </div>
+  );
 }
